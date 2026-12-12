@@ -95,7 +95,11 @@ const Reels = () => {
                   playsInline
                   onClick={(e) => {
                     const video = e.currentTarget;
-                    video.paused ? video.play() : video.pause();
+                    if (video.paused) {
+                      video.play().catch(() => undefined);
+                    } else {
+                      video.pause();
+                    }
                   }}
                 />
               ) : reel.image_url ? (
