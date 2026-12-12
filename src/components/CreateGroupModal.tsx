@@ -93,8 +93,8 @@ const CreateGroupModal = ({ open, onClose }: CreateGroupModalProps) => {
       toast.success("Chat created! 🎉");
       onClose();
       navigate(`/chat/${conv.id}`);
-    } catch (e: any) {
-      toast.error(e.message || "Failed to create chat");
+    } catch (error: unknown) {
+      toast.error(error instanceof Error ? error.message : "Failed to create chat");
     } finally {
       setLoading(false);
     }
