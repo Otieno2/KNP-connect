@@ -95,7 +95,7 @@ export const usePosts = () => {
       queryClient.invalidateQueries({ queryKey: ["posts"] });
       toast.success("Post created! 🎉");
     },
-    onError: (e: any) => toast.error(e.message),
+    onError: (error: Error) => toast.error(error.message),
   });
 
   const toggleLike = useMutation({
