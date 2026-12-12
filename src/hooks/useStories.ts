@@ -27,7 +27,13 @@ export const useStories = () => {
       const profileMap = Object.fromEntries((profiles || []).map((p) => [p.user_id, p]));
 
       // Group stories by user
-      const groupedMap: Record<string, { user: any; stories: any[] }> = {};
+      type Story = NonNullable<typeof data>[number];
+      type StoryProfile = NonNullable<typeof profiles>[number];
+      type StoryGroup = {
+        user: StoryProfile | { username: string; full_name: string; avatar_url: null };
+        stories: Story[];
+      };
+      const groupedMap: Record<string, StoryGroup> = {};
       (data || []).forEach((s) => {
         if (!groupedMap[s.user_id]) {
           groupedMap[s.user_id] = {
