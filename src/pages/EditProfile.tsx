@@ -59,8 +59,8 @@ const EditProfile = () => {
       await refreshProfile();
       toast.success("Profile updated! ✨");
       navigate("/profile");
-    } catch (error: any) {
-      toast.error(error.message);
+    } catch (error: unknown) {
+      toast.error(error instanceof Error ? error.message : "Failed to update profile");
     } finally {
       setLoading(false);
     }
