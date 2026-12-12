@@ -118,8 +118,8 @@ const Chat = () => {
       setNewMessage("");
       setImageFile(null);
       setImagePreview(null);
-    } catch (error: any) {
-      toast.error(error.message || "Failed to send");
+    } catch (error: unknown) {
+      toast.error(error instanceof Error ? error.message : "Failed to send");
     } finally {
       setUploading(false);
     }
