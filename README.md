@@ -1,73 +1,114 @@
-# Welcome to your Lovable project
+# KNP-connect
 
-## Project info
+A student-focused social networking web application built around campus communities. The project brings together a feed, profiles, discovery, messaging and student-group features in one React application.
 
-**URL**: https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID
+> **Project status:** Personal/learning project. Features that depend on Supabase require a configured backend. This repository should not be interpreted as an officially operated Kisii National Polytechnic service.
 
-## How can I edit this code?
+## What it includes
 
-There are several ways of editing your application.
+The current frontend includes routes and components for:
 
-**Use Lovable**
+- **Authentication and protected pages** using Supabase Auth.
+- **Home/feed** with posts and author information.
+- **Post interactions** including likes/reactions and comments.
+- **Profiles** for the signed-in user and other users.
+- **Discover** and campus group interfaces.
+- **Messaging and chat** screens.
+- **Stories and short-form video** interface routes.
+- **Notifications** and an admin-only page.
+- Responsive navigation components for smaller screens.
 
-Simply visit the [Lovable Project](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and start prompting.
+The post hooks query Supabase tables for posts, profiles, likes and comments. Availability and behaviour of each feature depend on the database schema, access policies, storage configuration and deployed backend.
 
-Changes made via Lovable will be committed automatically to this repo.
+## Technology
 
-**Use your preferred IDE**
+- React 18 + TypeScript
+- Vite
+- Supabase (authentication and database client)
+- TanStack Query
+- React Router
+- Tailwind CSS and shadcn/ui components
+- Capacitor dependencies are included for potential mobile packaging
 
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
+## Screenshots
 
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
+The repository currently contains campus artwork, not verified captures of the running application. I have deliberately not labelled artwork as an application screenshot. Add genuine screenshots of the running app here after configuring the backend:
 
-Follow these steps:
+| Screen | Suggested file |
+| --- | --- |
+| Feed / home | `docs/screenshots/feed.png` |
+| Discover / groups | `docs/screenshots/discover.png` |
+| Profile | `docs/screenshots/profile.png` |
+| Messages | `docs/screenshots/messages.png` |
 
-```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
+## Run locally
 
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
+### Requirements
 
-# Step 3: Install the necessary dependencies.
-npm i
+- Node.js 18 or newer
+- npm
+- A Supabase project for authentication and data-backed features
 
-# Step 4: Start the development server with auto-reloading and an instant preview.
+### 1. Clone and install
+
+```bash
+git clone https://github.com/Otieno2/KNP-connect.git
+cd KNP-connect
+npm install
+```
+
+### 2. Configure environment variables
+
+Create a `.env.local` file in the project root:
+
+```env
+VITE_SUPABASE_URL=https://YOUR_PROJECT_ID.supabase.co
+VITE_SUPABASE_PUBLISHABLE_KEY=YOUR_SUPABASE_PUBLISHABLE_KEY
+```
+
+Use the URL and publishable/anon key from your own Supabase project. Do not commit private service-role keys or other secrets.
+
+### 3. Start the development server
+
+```bash
 npm run dev
 ```
 
-**Edit a file directly in GitHub**
+Vite prints the local URL in the terminal (usually `http://localhost:5173`).
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+### 4. Check the production build
 
-**Use GitHub Codespaces**
+```bash
+npm run build
+npm run lint
+npm test
+```
 
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
+## Backend configuration
 
-## What technologies are used for this project?
+The application expects Supabase tables and policies for the entities used in the source, including profiles, user roles, posts, likes and comments. The generated database types are in `src/integrations/supabase/types.ts`.
 
-This project is built with:
+A fresh Supabase project will not automatically contain the required schema or row-level security policies. Configure the database and access policies before expecting authentication, feeds or interactions to work. Never disable row-level security as a shortcut.
 
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
+## Repository layout
 
-## How can I deploy this project?
+```text
+src/
+  components/       Shared UI and navigation components
+  contexts/         Authentication context
+  hooks/            Data hooks for posts, stories, messages, etc.
+  integrations/     Supabase client and generated database types
+  pages/            Application routes and screens
+  test/             Vitest setup and example test
+```
 
-Simply open [Lovable](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and click on Share -> Publish.
+## Current limitations
 
-## Can I connect a custom domain to my Lovable project?
+- A configured Supabase backend is required for real user accounts and persisted social data.
+- This README describes source-code functionality; it does not claim that every route has been production-tested.
+- No live public service or institutional affiliation is implied.
+- Capture and add real UI screenshots after setting up a test backend.
 
-Yes, you can!
+## Author
 
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
-
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/features/custom-domain#custom-domain)
+**Otieno Felix Opiyo** — [GitHub](https://github.com/Otieno2)
