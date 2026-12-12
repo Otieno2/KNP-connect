@@ -167,11 +167,6 @@ export const useChatMessages = (conversationId: string) => {
       });
       if (error) throw error;
 
-      // Update conversation timestamp
-      await supabase
-        .from("conversations")
-        .update({ updated_at: new Date().toISOString() })
-        .eq("id", conversationId);
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["messages", conversationId] });
