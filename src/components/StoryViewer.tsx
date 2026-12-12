@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useCallback } from "react";
 import { X, ChevronLeft, ChevronRight } from "lucide-react";
 
 interface Story {
@@ -32,6 +32,17 @@ const StoryViewer = ({ groups, initialGroupIndex, onClose }: StoryViewerProps) =
   const currentGroup = groups[groupIndex];
   const currentStory = currentGroup?.stories[storyIndex];
 
+  const handleNext = useCallback(() => {
+    if (storyIndex < (currentGroup?.stories.length || 0) - 1) {
+      setStoryIndex((i) => i + 1);
+    } else if (groupIndex < groups.length - 1) {
+      setGroupIndex((i) => i + 1);
+      setStoryIndex(0);
+    } else {
+      onClose();
+    }
+  }, [storyIndex, currentGroup?.stories.length, groupIndex, groups.length, onClose]);
+
   useEffect(() => {
     setProgress(0);
     const interval = setInterval(() => {
@@ -44,18 +55,7 @@ const StoryViewer = ({ groups, initialGroupIndex, onClose }: StoryViewerProps) =
       });
     }, 100);
     return () => clearInterval(interval);
-  }, [groupIndex, storyIndex]);
-
-  const handleNext = () => {
-    if (storyIndex < (currentGroup?.stories.length || 0) - 1) {
-      setStoryIndex((i) => i + 1);
-    } else if (groupIndex < groups.length - 1) {
-      setGroupIndex((i) => i + 1);
-      setStoryIndex(0);
-    } else {
-      onClose();
-    }
-  };
+  }, [groupIndex, storyIndex, handleNext]);
 
   const handlePrev = () => {
     if (storyIndex > 0) {
