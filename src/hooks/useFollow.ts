@@ -47,7 +47,7 @@ export const useFollow = (targetUserId?: string) => {
       queryClient.invalidateQueries({ queryKey: ["following"] });
       queryClient.invalidateQueries({ queryKey: ["profile"] });
     },
-    onError: (e: any) => toast.error(e.message),
+    onError: (error: Error) => toast.error(error.message),
   });
 
   return { isFollowing: isFollowingQuery.data ?? false, toggleFollow, isLoading: isFollowingQuery.isLoading };
