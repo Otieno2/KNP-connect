@@ -51,8 +51,8 @@ const Auth = () => {
         if (error) throw error;
         toast.success("Welcome to KNP Connect! Check your email to verify your account 📧");
       }
-    } catch (error: any) {
-      toast.error(error.message || "An error occurred");
+    } catch (error: unknown) {
+      toast.error(error instanceof Error ? error.message : "An error occurred");
     } finally {
       setLoading(false);
     }
@@ -67,8 +67,8 @@ const Auth = () => {
       if (error) {
         toast.error(error.message || "Google sign-in failed");
       }
-    } catch (error: any) {
-      toast.error(error.message || "Google sign-in failed");
+    } catch (error: unknown) {
+      toast.error(error instanceof Error ? error.message : "Google sign-in failed");
     } finally {
       setGoogleLoading(false);
     }
