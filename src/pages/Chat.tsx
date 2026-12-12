@@ -110,10 +110,6 @@ const Chat = () => {
       });
       if (error) throw error;
 
-      await supabase
-        .from("conversations")
-        .update({ updated_at: new Date().toISOString() })
-        .eq("id", id!);
 
       setNewMessage("");
       setImageFile(null);
