@@ -1,9 +1,9 @@
-import { ArrowLeft, Heart, MessageCircle, UserPlus, Bell, Megaphone } from "lucide-react";
+import { ArrowLeft, Heart, MessageCircle, UserPlus, Bell, Megaphone, type LucideIcon } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { useNotifications } from "@/hooks/useNotifications";
 import BottomNav from "@/components/BottomNav";
 
-const iconMap: Record<string, any> = {
+const iconMap: Record<string, LucideIcon> = {
   like: Heart,
   comment: MessageCircle,
   follow: UserPlus,
