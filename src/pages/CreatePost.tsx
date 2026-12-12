@@ -69,8 +69,8 @@ const CreatePost = () => {
 
       toast.success(isReel ? "Reel uploaded! 🎬" : "Post created! 🎉");
       navigate(isReel ? "/reels" : "/");
-    } catch (error: any) {
-      toast.error(error.message || "Failed to create post");
+    } catch (error: unknown) {
+      toast.error(error instanceof Error ? error.message : "Failed to create post");
     } finally {
       setUploading(false);
     }
