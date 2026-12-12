@@ -76,8 +76,8 @@ const CreateStoryModal = ({ open, onClose }: CreateStoryModalProps) => {
       setTextContent("");
       setImageFile(null);
       setImagePreview(null);
-    } catch (error: any) {
-      toast.error(error.message || "Failed to create story");
+    } catch (error: unknown) {
+      toast.error(error instanceof Error ? error.message : "Failed to create story");
     } finally {
       setLoading(false);
     }
