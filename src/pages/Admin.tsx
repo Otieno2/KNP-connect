@@ -88,7 +88,7 @@ const Admin = () => {
       queryClient.invalidateQueries({ queryKey: ["admin-users"] });
       toast.success("Role updated");
     },
-    onError: (e: any) => toast.error(e.message),
+    onError: (error: Error) => toast.error(error.message),
   });
 
   if (!isAdmin) {
