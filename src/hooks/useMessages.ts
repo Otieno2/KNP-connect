@@ -67,7 +67,7 @@ export const useConversations = () => {
         .in("conversation_id", convIds)
         .order("created_at", { ascending: false });
 
-      const lastMessageMap: Record<string, any> = {};
+      const lastMessageMap: Record<string, NonNullable<typeof lastMessages>[number]> = {};
       (lastMessages || []).forEach((m) => {
         if (!lastMessageMap[m.conversation_id]) {
           lastMessageMap[m.conversation_id] = m;
