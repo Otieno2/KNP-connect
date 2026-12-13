@@ -79,16 +79,25 @@ Vite prints the local URL in the terminal (usually `http://localhost:5173`).
 ### 4. Check the production build
 
 ```bash
-npm run build
 npm run lint
+npm run typecheck
 npm test
+npm run build
 ```
 
 ## Backend configuration
 
-The application expects Supabase tables and policies for the entities used in the source, including profiles, user roles, posts, likes and comments. The generated database types are in `src/integrations/supabase/types.ts`.
+The application expects Supabase tables and policies for the entities used in the source, including profiles, user roles, posts, likes, comments, conversations, messages and notifications. The generated database types are in `src/integrations/supabase/types.ts`.
 
-A fresh Supabase project will not automatically contain the required schema or row-level security policies. Configure the database and access policies before expecting authentication, feeds or interactions to work. Never disable row-level security as a shortcut.
+A fresh Supabase project will not automatically contain the required schema or row-level security policies. The SQL migrations are version-controlled in `supabase/migrations`. After creating a Supabase project and configuring the CLI, apply them with:
+
+```bash
+supabase login
+supabase link --project-ref YOUR_PROJECT_REF
+supabase db push
+```
+
+The migration `20261213000000_harden_rls_policies.sql` tightens row- and column-level permissions for profiles, conversations, memberships, messages, notifications, reports, posts and comments. It also moves conversation timestamp updates into a database trigger. A frontend deployment does not apply database migrations automatically. Never disable row-level security as a shortcut.
 
 ## Repository layout
 
