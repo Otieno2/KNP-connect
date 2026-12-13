@@ -235,3 +235,49 @@ REVOKE UPDATE (
   resolved_at
 ) ON TABLE public.reports FROM authenticated;
 GRANT UPDATE (status, admin_notes, resolved_at) ON TABLE public.reports TO authenticated;
+
+-- ---------------------------------------------------------------------------
+-- POSTS AND COMMENTS
+-- Authors may edit content/media, but cannot rewrite ownership, timestamps,
+-- or the moderation-controlled pinned flag.
+-- ---------------------------------------------------------------------------
+DROP POLICY IF EXISTS "Users can update own posts" ON public.posts;
+CREATE POLICY "Users can update own posts"
+ON public.posts
+FOR UPDATE
+TO authenticated
+USING (auth.uid() = user_id)
+WITH CHECK (auth.uid() = user_id);
+
+REVOKE UPDATE ON TABLE public.posts FROM authenticated;
+REVOKE UPDATE (
+  id,
+  user_id,
+  content,
+  image_url,
+  video_url,
+  post_type,
+  is_pinned,
+  created_at,
+  updated_at
+) ON TABLE public.posts FROM authenticated;
+GRANT UPDATE (content, image_url, video_url, post_type) ON TABLE public.posts TO authenticated;
+
+DROP POLICY IF EXISTS "Users can update own comments" ON public.comments;
+CREATE POLICY "Users can update own comments"
+ON public.comments
+FOR UPDATE
+TO authenticated
+USING (auth.uid() = user_id)
+WITH CHECK (auth.uid() = user_id);
+
+REVOKE UPDATE ON TABLE public.comments FROM authenticated;
+REVOKE UPDATE (
+  id,
+  post_id,
+  user_id,
+  parent_id,
+  content,
+  created_at
+) ON TABLE public.comments FROM authenticated;
+GRANT UPDATE (content) ON TABLE public.comments TO authenticated;
