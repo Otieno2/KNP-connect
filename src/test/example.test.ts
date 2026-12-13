@@ -10,8 +10,8 @@ describe("cn class-name utility", () => {
     expect(cn("p-2", "p-4")).toBe("p-4");
   });
 
-  it("includes conditional classes and ignores false values", () => {
-    expect(cn("text-sm", false && "hidden", true && "font-semibold")).toBe(
+  it("includes enabled conditional classes and ignores disabled ones", () => {
+    expect(cn("text-sm", { hidden: false, "font-semibold": true })).toBe(
       "text-sm font-semibold",
     );
   });
